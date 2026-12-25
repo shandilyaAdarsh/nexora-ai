@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #08090d;
+  --color-bg-secondary: #10121a;
+  --color-bg-card: #141722;
+  --color-bg-elevated: #1a1d29;
+  --color-accent-violet: #9c7bff;
+  --color-accent-cyan: #65d6ff;
+  --color-text-primary: #f5f5fa;
+  --color-text-secondary: #a0a4b4;
+  --color-border-subtle: rgba(255, 255, 255, 0.09);
+  --color-status-success: #42d99b;
+  --color-status-warning: #f4c76a;
+  --color-status-error: #ff7272;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #08090d;
+  --bg-secondary: #10121a;
+  --bg-card: #141722;
+  --bg-elevated: #1a1d29;
+  --accent-violet: #9c7bff;
+  --accent-cyan: #65d6ff;
+  --text-primary: #f5f5fa;
+  --text-secondary: #a0a4b4;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --status-success: #42d99b;
+  --status-warning: #f4c76a;
+  --status-error: #ff7272;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural grain texture */
+.nexora-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Controlled fluid container */
+.nexora-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .nexora-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nexora-container {
+    padding-inline: 64px;
+  }
+}
+
+/* Fluid typography classes */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 8.2vw, 7.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  font-weight: 600;
+}
+
+.display-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(125deg, #f5f5fa 8%, #c3b0ff 48%, #9c7bff 86%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(110deg, #9c7bff 0%, #65d6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ambient architectural grid */
+.nexora-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle animated border highlight */
+.nexora-hairline {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(20, 23, 34, 0.78);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.nexora-hairline:hover {
+  border-color: rgba(156, 123, 255, 0.34);
+}
+
+.nexora-glass {
+  background: rgba(10, 12, 18, 0.74);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #9c7bff;
+  outline-offset: 2px;
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 123, 255, 0.48);
+}
+
+/* React Flow dark theme adjustments */
+.react-flow__attribution {
+  display: none !important;
+}
+.react-flow__controls button {
+  background: #141722 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  color: #f5f5fa !important;
+  fill: #f5f5fa !important;
+}
+.react-flow__controls button:hover {
+  background: #1a1d29 !important;
+}
+
+/* Flow dash animation for SVG connectors */
+@keyframes nexora-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.animate-nexora-dash {
+  animation: nexora-dash 1.8s linear infinite;
+}
+
+@keyframes nexora-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-nexora-pulse {
+  animation: nexora-pulse-soft 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-nexora-dash,
+  .animate-nexora-pulse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
